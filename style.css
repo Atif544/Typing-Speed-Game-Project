@@ -1,0 +1,518 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --primary-color: #00f2fe;
+    --primary-glow: rgba(0, 242, 254, 0.5);
+    --secondary-color: #4facfe;
+    --accent-color: #ff0055;
+    --glass-bg: rgba(23, 23, 35, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --text-color: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.6);
+    --error-color: #ff4757;
+    --success-color: #2ed573;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background: #0f0c29;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Enhanced Background Animation */
+.bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    animation: float 10s infinite alternate;
+}
+
+.blob-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--secondary-color);
+    top: -50px;
+    left: -50px;
+    opacity: 0.3;
+}
+
+.blob-2 {
+    width: 300px;
+    height: 300px;
+    background: var(--accent-color);
+    bottom: -50px;
+    right: -50px;
+    opacity: 0.2;
+    animation-direction: alternate-reverse;
+    animation-duration: 12s;
+}
+
+.blob-3 {
+    width: 200px;
+    height: 200px;
+    background: var(--primary-color);
+    bottom: 20%;
+    left: 20%;
+    opacity: 0.2;
+    animation-duration: 15s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(30px, 50px) rotate(10deg);
+    }
+}
+
+/* Glassmorphism Container */
+.container {
+    width: 95%;
+    max-width: 1100px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 50px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Header Styles */
+h1,
+h2,
+#auth-title {
+    text-align: center;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #fff 0%, var(--primary-color) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+    font-size: 2.5rem;
+    letter-spacing: -0.5px;
+    text-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+}
+
+/* Forms */
+.auth-forms {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.input-group {
+    margin-bottom: 24px;
+    position: relative;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Fix Dropdown Visibility */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2300f2fe%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 20px top 50%;
+    background-size: 12px auto;
+    cursor: pointer;
+}
+
+select option {
+    background-color: #1a1a2e;
+    /* Dark background for options */
+    color: white;
+    padding: 10px;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary-color);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+}
+
+label {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: 0.3s;
+    font-size: 1rem;
+}
+
+input:focus~label,
+input:not(:placeholder-shown)~label {
+    top: -12px;
+    left: 12px;
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    background: #1a1a2e;
+    /* Matches body bg or opaque enough */
+    padding: 0 8px;
+    border-radius: 4px;
+}
+
+/* Primary Button Styling */
+button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+    border: none;
+    border-radius: 12px;
+    color: #000;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: 0.5s;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 242, 254, 0.3);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+.switch-text {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.switch-text span {
+    color: var(--primary-color);
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.switch-text span:hover {
+    text-shadow: 0 0 10px var(--primary-glow);
+}
+
+/* Game Interface */
+#game-interface {
+    width: 100%;
+    animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+#display-username {
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+.stats-bar {
+    display: flex;
+    gap: 25px;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    padding: 15px 30px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid var(--glass-border);
+    min-width: 110px;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-5px);
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+/* Typing Area */
+.typing-area {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 20px;
+    padding: 40px;
+    font-size: 1.6rem;
+    line-height: 1.8;
+    min-height: 250px;
+    margin-bottom: 40px;
+    user-select: none;
+    position: relative;
+    font-family: 'JetBrains Mono', monospace;
+    max-height: 450px;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Scrollbar Styling */
+.typing-area::-webkit-scrollbar {
+    width: 8px;
+}
+
+.typing-area::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.typing-area::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+.typing-area::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.word {
+    display: inline-block;
+    margin-right: 12px;
+    margin-bottom: 8px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.word.active {
+    background: rgba(255, 255, 255, 0.08);
+    /* box-shadow: 0 0 15px rgba(255, 255, 255, 0.05); */
+}
+
+.letter {
+    position: relative;
+    color: var(--text-muted);
+    transition: color 0.1s;
+}
+
+.letter.correct {
+    color: var(--success-color);
+    text-shadow: 0 0 8px rgba(46, 213, 115, 0.4);
+}
+
+.letter.incorrect {
+    color: var(--error-color);
+    text-shadow: 0 0 8px rgba(255, 71, 87, 0.4);
+}
+
+/* Cursor Blink */
+.letter.active::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    top: 10%;
+    height: 80%;
+    width: 2px;
+    background-color: var(--primary-color);
+    animation: blink 1s infinite;
+    box-shadow: 0 0 8px var(--primary-color);
+}
+
+/* Handle cursor at end of word */
+.letter.active:last-child::after {
+    left: 100%;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.controls button {
+    width: auto;
+    min-width: 140px;
+    padding: 12px 35px;
+    font-size: 1rem;
+}
+
+#restart-btn {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: white;
+}
+
+#restart-btn:hover {
+    box-shadow: 0 10px 20px rgba(255, 75, 43, 0.3);
+}
+
+#finish-btn {
+    background: linear-gradient(135deg, #f09819, #edde5d);
+    color: #000;
+}
+
+#finish-btn:hover {
+    box-shadow: 0 10px 20px rgba(240, 152, 25, 0.3);
+}
+
+#exit-btn {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+}
+
+#exit-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 20px;
+        width: 100%;
+        border-radius: 0;
+        min-height: 100vh;
+        border: none;
+    }
+
+    .game-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .stats-bar {
+        justify-content: space-between;
+    }
+
+    .stat-card {
+        padding: 10px;
+        min-width: 80px;
+    }
+
+    .stat-value {
+        font-size: 1.4rem;
+    }
+
+    .typing-area {
+        font-size: 1.2rem;
+        padding: 20px;
+    }
+}
