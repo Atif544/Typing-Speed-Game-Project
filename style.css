@@ -85,18 +85,60 @@ body {
 
 /* Glassmorphism Container */
 .container {
-    width: 95%;
-    max-width: 1100px;
+    width: 90%;
+    max-width: 1000px;
+    /* Slightly reduced max-width for better focus */
     background: var(--glass-bg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border);
     border-radius: 24px;
-    padding: 50px;
+    padding: 40px;
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
     position: relative;
     overflow: hidden;
     transition: all 0.3s ease;
+}
+
+/* Enhanced Auth Layout */
+.auth-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    /* Reduced gap */
+    padding: 10px 0;
+}
+
+.auth-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    /* Align image towards the center */
+    align-items: center;
+}
+
+.auth-image img {
+    max-width: 350px;
+    /* Constrain max width to prevent it from being too huge */
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.5s ease;
+}
+
+.auth-image img:hover {
+    transform: scale(1.02);
+}
+
+.auth-content {
+    flex: 1;
+    max-width: 400px;
+    /* Limit form width */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 /* Header Styles */
@@ -104,37 +146,39 @@ h1,
 h2,
 #auth-title {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
     background: linear-gradient(135deg, #fff 0%, var(--primary-color) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     font-weight: 700;
-    font-size: 2.5rem;
+    font-size: 2.2rem;
+    /* Slightly smaller title */
     letter-spacing: -0.5px;
     text-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
 }
 
 /* Forms */
 .auth-forms {
-    max-width: 420px;
-    margin: 0 auto;
+    width: 100%;
 }
 
 .input-group {
-    margin-bottom: 24px;
+    margin-bottom: 20px;
+    /* More compact spacing */
     position: relative;
 }
 
 input,
 select {
     width: 100%;
-    padding: 16px 20px;
+    padding: 14px 18px;
+    /* Slightly smaller padding */
     background: var(--card-bg);
     border: 1px solid var(--glass-border);
     border-radius: 12px;
     color: #fff;
-    font-size: 1rem;
+    font-size: 0.95rem;
     outline: none;
     transition: all 0.3s ease;
 }
@@ -491,6 +535,21 @@ button:active {
         border-radius: 0;
         min-height: 100vh;
         border: none;
+    }
+
+    .auth-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .auth-image img {
+        max-width: 250px;
+        /* Reduce image size on mobile */
+    }
+
+    .auth-content {
+        width: 100%;
+        max-width: 100%;
     }
 
     .game-header {

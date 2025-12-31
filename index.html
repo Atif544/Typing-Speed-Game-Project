@@ -17,60 +17,71 @@
 
         <!-- Auth Section -->
         <div id="auth-section">
-            <h1 id="auth-title">Welcome to Fast Speed Typing Game</h1>
+            <marquee behavior="scroll" direction="left" font-size="100px">⌨️ How Fast Can You Type? Take the Challenge
+                Now!</marquee>
 
-            <div class="auth-forms">
+            <div class="auth-container">
+                <div class="auth-image">
+                    <img src="cartoon_typing.png" alt="Typing Character">
+                </div>
 
-                <!-- Login Form -->
-                <form id="login-form">
-                    <div class="input-group">
-                        <input type="text" id="login-identifier" placeholder=" " required>
-                        <label>Username or Email</label>
+                <div class="auth-content">
+                    <h1 id="auth-title">Welcome</h1>
+
+                    <div class="auth-forms">
+
+                        <!-- Login Form -->
+                        <form id="login-form">
+                            <div class="input-group">
+                                <input type="text" id="login-identifier" placeholder=" " required>
+                                <label>Username or Email</label>
+                            </div>
+
+                            <div class="input-group">
+                                <input type="password" id="login-password" placeholder=" " required>
+                                <label>Password</label>
+                            </div>
+
+                            <button type="submit">Login</button>
+
+                            <p class="switch-text">
+                                Don't have an account?
+                                <span onclick="showRegister()">Register</span>
+                            </p>
+                        </form>
+
+                        <!-- Register Form -->
+                        <form id="register-form" class="hidden">
+                            <div class="input-group">
+                                <input type="text" id="reg-username" placeholder=" " required>
+                                <label>Username</label>
+                            </div>
+
+                            <div class="input-group">
+                                <input type="email" id="reg-email" placeholder=" " required>
+                                <label>Email Address</label>
+                            </div>
+
+                            <div class="input-group">
+                                <input type="password" id="reg-password" placeholder=" " required>
+                                <label>Password</label>
+                            </div>
+
+                            <div class="input-group">
+                                <input type="password" id="reg-confirm-password" placeholder=" " required>
+                                <label>Confirm Password</label>
+                            </div>
+
+                            <button type="submit">Register</button>
+
+                            <p class="switch-text">
+                                Already have an account?
+                                <span onclick="showLogin()">Login</span>
+                            </p>
+                        </form>
+
                     </div>
-
-                    <div class="input-group">
-                        <input type="password" id="login-password" placeholder=" " required>
-                        <label>Password</label>
-                    </div>
-
-                    <button type="submit">Login</button>
-
-                    <p class="switch-text">
-                        Don't have an account?
-                        <span onclick="showRegister()">Register</span>
-                    </p>
-                </form>
-
-                <!-- Register Form -->
-                <form id="register-form" class="hidden">
-                    <div class="input-group">
-                        <input type="text" id="reg-username" placeholder=" " required>
-                        <label>Username</label>
-                    </div>
-
-                    <div class="input-group">
-                        <input type="email" id="reg-email" placeholder=" " required>
-                        <label>Email Address</label>
-                    </div>
-
-                    <div class="input-group">
-                        <input type="password" id="reg-password" placeholder=" " required>
-                        <label>Password</label>
-                    </div>
-
-                    <div class="input-group">
-                        <input type="password" id="reg-confirm-password" placeholder=" " required>
-                        <label>Confirm Password</label>
-                    </div>
-
-                    <button type="submit">Register</button>
-
-                    <p class="switch-text">
-                        Already have an account?
-                        <span onclick="showLogin()">Login</span>
-                    </p>
-                </form>
-
+                </div>
             </div>
         </div>
 
@@ -136,42 +147,42 @@
 
     <script src="script.js"></script>
     <script>
-// Particle system initialization
-document.addEventListener('DOMContentLoaded', function() {
-    const particlesContainer = document.createElement('div');
-    particlesContainer.className = 'particles-container';
-    document.body.appendChild(particlesContainer);
-    
-    function createParticle() {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-        
-        const size = Math.random() * 4 + 1;
-        particle.style.width = `${size}px`;
-        particle.style.height = `${size}px`;
-        
-        particle.style.left = `${Math.random() * 100}vw`;
-        particle.style.top = '100vh';
-        
-        const duration = Math.random() * 20 + 10;
-        particle.style.animationDuration = `${duration}s`;
-        
-        particlesContainer.appendChild(particle);
-        
-        setTimeout(() => {
-            particle.remove();
-        }, duration * 1000);
-    }
-    
-    // Create initial particles
-    for(let i = 0; i < 30; i++) {
-        createParticle();
-    }
-    
-    // Create new particles periodically
-    setInterval(createParticle, 300);
-});
-</script>
+        // Particle system initialization
+        document.addEventListener('DOMContentLoaded', function () {
+            const particlesContainer = document.createElement('div');
+            particlesContainer.className = 'particles-container';
+            document.body.appendChild(particlesContainer);
+
+            function createParticle() {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+
+                const size = Math.random() * 4 + 1;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.top = '100vh';
+
+                const duration = Math.random() * 20 + 10;
+                particle.style.animationDuration = `${duration}s`;
+
+                particlesContainer.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, duration * 1000);
+            }
+
+            // Create initial particles
+            for (let i = 0; i < 30; i++) {
+                createParticle();
+            }
+
+            // Create new particles periodically
+            setInterval(createParticle, 300);
+        });
+    </script>
 </body>
 
 </html>
